@@ -1,0 +1,41 @@
+Logical representation: First Order Logic (no CNF)
+Inference algorithm: Forward Chaining
+Notation: ∀ = for all, ∧ = and, → = implies
+
+==================================================
+Puzzle 2 - Registration Rules (rules 11 to 16)
+==================================================
+
+--- FACTS ---
+
+# Rule 11: CS101 is a prerequisite of AI201
+Prereq(CS101, AI201)
+
+# Rule 11: AI201 is a prerequisite of AI311
+Prereq(AI201, AI311)
+
+# Rule 11: MATH201 is a prerequisite of AI311
+Prereq(MATH201, AI311)
+
+# Rule 12: Ali and Sara are students
+Student(Ali)
+Student(Sara)
+
+# Rule 13: Ali has passed AI201 and MATH201
+Passed(Ali, AI201)
+Passed(Ali, MATH201)
+
+# Rule 13: Sara has passed AI201
+Passed(Sara, AI201)
+
+
+--- RULES ---
+
+# Rule 14: if a student passed a course, he passed every prerequisite of it
+∀x ∀c ∀p ( Student(x) ∧ Passed(x, c) ∧ Prereq(p, c) → Passed(x, p) )
+
+# Rule 15: a student who passed AI201 and MATH201 can register for AI311
+∀x ( Student(x) ∧ Passed(x, AI201) ∧ Passed(x, MATH201) → CanRegister(x, AI311) )
+
+# Rule 16: every student who can register for AI311 is eligible for advising
+∀x ( Student(x) ∧ CanRegister(x, AI311) → Advising(x) )
