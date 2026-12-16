@@ -1,0 +1,30 @@
+Logical representation: First Order Logic (no CNF)
+Inference algorithm: Forward Chaining
+Notation: ∀ = for all, ∧ = and, → = implies
+
+==================================================
+Puzzle 2 - Robotics Club Rules (rules 6 to 10)
+==================================================
+
+--- FACTS ---
+
+# Rule 6: Ali and Sara are club members
+ClubMember(Ali)
+ClubMember(Sara)
+
+# Rule 7: Ali works on the Drone, Sara works on the Chatbot
+WorksOn(Ali, Drone)
+WorksOn(Sara, Chatbot)
+
+--- RULES ---
+
+# Rule 8: anyone who works on the Chatbot knows Python
+∀x ( WorksOn(x, Chatbot) → Knows(x, Python) )
+
+# Rule 9: anyone who works on the Drone knows C++
+∀x ( WorksOn(x, Drone) → Knows(x, C++) )
+
+# Rule 10: the paternal uncle of any club member is a sponsor of the club
+# (written as a Horn clause: equivalent to ∀x ((∃y ClubMember(y) ∧ PaternalUncle(x,y)) → Sponsor(x)),
+#  but needs no existential quantifier, so forward chaining can use it directly)
+∀x ∀y ( ClubMember(y) ∧ PaternalUncle(x, y) → Sponsor(x) )
