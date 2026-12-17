@@ -1,0 +1,73 @@
+Logical representation: Propositional Logic (CNF)
+Inference algorithm: DPLL (proof by refutation: KB |= a  iff  KB and ~a is unsatisfiable)
+Notation: | = or, & = and, ~ = not, <=> = if and only if
+Symbols: KX = X is a Knight (~KX = X is a Knave), AX = X ate the cake
+         O = Omar, S = Salma, Y = Youssef, L = Laila, N = Nour
+
+==================================================
+Puzzle 1 - Cake Thief on Knights and Knaves Island (conditions 1 to 9)
+==================================================
+
+--- FACTS ---
+
+(none: every condition in this puzzle is a rule)
+
+
+--- RULES (CNF, one clause per line) ---
+
+# Rule 1: everyone is a Knight or a Knave, never both
+# (encoded by using ONE boolean per person: KX = Knight, ~KX = Knave)
+
+# Rule 2: exactly one of the five ate the cake
+# Formula: AO | AS | AY | AL | AN   (at least one)
+AO | AS | AY | AL | AN
+# Formula: ~(AX & AZ) for every pair   (at most one)
+~AO | ~AS
+~AO | ~AY
+~AO | ~AL
+~AO | ~AN
+~AS | ~AY
+~AS | ~AL
+~AS | ~AN
+~AY | ~AL
+~AY | ~AN
+~AL | ~AN
+
+# Rule 3: the one who ate the cake is a Knave
+# Formula: AX -> ~KX
+~AO | ~KO
+~AS | ~KS
+~AY | ~KY
+~AL | ~KL
+~AN | ~KN
+
+# Rule 4 + 9: Omar said "Either Salma or I ate the cake"
+# Formula: KO <=> (AS | AO)
+~KO | AS | AO
+~AS | KO
+~AO | KO
+
+# Rule 5 + 9: Salma said "Nour did not eat the cake"
+# Formula: KS <=> ~AN
+~KS | ~AN
+AN | KS
+
+# Rule 6 + 9: Youssef said "Omar is a Knight"
+# Formula: KY <=> KO
+~KY | KO
+~KO | KY
+
+# Rule 7 + 9: Laila said "Either I ate the cake or Salma is a Knight"
+# Formula: KL <=> (AL | KS)
+~KL | AL | KS
+~AL | KL
+~KS | KL
+
+# Rule 8 + 9: Nour said "Youssef and Laila are not both Knights"
+# Formula: KN <=> ~(KY & KL)
+~KN | ~KY | ~KL
+KY | KN
+KL | KN
+
+# Rule 9: a Knight's statement is true, a Knave's is false
+# (this is exactly what each K <=> statement above expresses)

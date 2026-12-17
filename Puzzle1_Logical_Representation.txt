@@ -1,0 +1,170 @@
+PUZZLE 1: THE CAKE THIEF
+PROPOSITIONAL LOGIC REPRESENTATION
+
+1. LOGICAL REPRESENTATION
+
+The puzzle is represented using Propositional Logic. The Knowledge Base
+is expressed in CNF in the team’s implementation, and DPLL is used as
+the inference algorithm. This file documents the logical representation
+before CNF conversion.
+
+2. NOTATION AND PROPOSITIONAL SYMBOLS
+
+For each inhabitant X:
+
+KX means: X is a Knight.
+~KX means: X is a Knave.
+AX means: X ate the cake.
+
+People:
+O = Omar
+S = Salma
+Y = Youssef
+L = Laila
+N = Nour
+
+Cake-eating propositions:
+AO = Omar ate the cake.
+AS = Salma ate the cake.
+AY = Youssef ate the cake.
+AL = Laila ate the cake.
+AN = Nour ate the cake.
+
+Knight propositions:
+KO = Omar is a Knight.
+KS = Salma is a Knight.
+KY = Youssef is a Knight.
+KL = Laila is a Knight.
+KN = Nour is a Knight.
+
+3. FACTS AND RULES CLASSIFICATION
+
+Following the team’s Knowledge Base convention, no statements are
+classified separately as standalone facts. All puzzle conditions and
+speaker statements are encoded as rules/clauses in the Knowledge Base.
+
+4. RULES: LOGICAL REPRESENTATION BEFORE CNF
+
+Rule 1: Every inhabitant is either a Knight or a Knave, but never both.
+
+We use one Boolean proposition per person:
+KX = True means X is a Knight.
+KX = False (equivalently ~KX) means X is a Knave.
+
+Therefore, the two statuses are mutually exclusive and exhaustive by the
+Boolean representation itself.
+
+Rule 2: Exactly one of the five inhabitants ate the cake.
+
+At least one person ate the cake:
+
+AO | AS | AY | AL | AN
+
+At most one person ate the cake:
+
+For every pair of distinct inhabitants X and Z:
+~(AX & AZ)
+
+Expanded pairwise:
+~(AO & AS)
+~(AO & AY)
+~(AO & AL)
+~(AO & AN)
+~(AS & AY)
+~(AS & AL)
+~(AS & AN)
+~(AY & AL)
+~(AY & AN)
+~(AL & AN)
+
+Rule 3: The inhabitant who ate the cake is a Knave.
+
+For every inhabitant X:
+AX => ~KX
+
+Expanded:
+AO => ~KO
+AS => ~KS
+AY => ~KY
+AL => ~KL
+AN => ~KN
+
+Rule 4: Omar said, “Either Salma or I ate the cake.”
+
+Omar’s statement:
+AS | AO
+
+A Knight tells the truth and a Knave lies, so:
+KO <=> (AS | AO)
+
+Rule 5: Salma said, “Nour did not eat the cake.”
+
+Salma’s statement:
+~AN
+
+Therefore:
+KS <=> ~AN
+
+Rule 6: Youssef said, “Omar is a Knight.”
+
+Youssef’s statement:
+KO
+
+Therefore:
+KY <=> KO
+
+Rule 7: Laila said, “Either I ate the cake or Salma is a Knight.”
+
+Laila’s statement:
+AL | KS
+
+Therefore:
+KL <=> (AL | KS)
+
+Rule 8: Nour said, “Youssef and Laila are not both Knights.”
+
+Nour’s statement:
+~(KY & KL)
+
+Therefore:
+KN <=> ~(KY & KL)
+
+Rule 9: A Knight’s statement is always true, and a Knave’s statement is
+always false.
+
+This relationship is represented for each person by the biconditional
+between their Knight proposition and the truth of their statement:
+
+KO <=> (AS | AO)
+KS <=> ~AN
+KY <=> KO
+KL <=> (AL | KS)
+KN <=> ~(KY & KL)
+
+5. CONNECTIVE NOTATION
+
+|  means OR (inclusive disjunction).
+&  means AND (conjunction).
+~  means NOT (negation).
+=> means implication.
+<=> means if and only if (biconditional).
+
+6. CONSISTENCY WITH THE TEAM’S CNF AND PYTHON IMPLEMENTATION
+
+The symbols in this representation match the team’s CNF file and Python
+notebook:
+
+Cake-eating variables use A-prefixes:
+AO, AS, AY, AL, AN.
+
+Knight variables use K-prefixes:
+KO, KS, KY, KL, KN.
+
+A person is a Knave when their corresponding K proposition is false.
+
+The statement/identity relationship is represented using <=>.
+
+The inference algorithm used by the team is DPLL with proof by refutation:
+KB |= alpha iff KB & ~alpha is unsatisfiable.
+
+

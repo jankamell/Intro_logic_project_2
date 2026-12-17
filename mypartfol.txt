@@ -1,0 +1,13 @@
+Father(Mahmoud, Hassan)
+Father(Mahmoud, Karim)
+Father(Hassan, Ali)
+Father(Karim, Sara)
+Brother(Hassan, Karim)
+ClubMember(Ali)
+ClubMember(Sara)
+# Rule 4: Brotherhood is symmetric
+forall x forall y (Brother(x, y) -> Brother(y, x))
+# Rule 5: Paternal uncle definition
+forall x forall y forall z ((Brother(x, y) & Father(y, z)) -> PaternalUncle(x, z))
+# Rule 10: Paternal uncle of any club member is a club sponsor
+forall x ((exists y (ClubMember(y) & PaternalUncle(x, y))) -> Sponsor(x))
